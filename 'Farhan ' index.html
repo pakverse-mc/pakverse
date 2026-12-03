@@ -1,0 +1,319 @@
+﻿<html>
+     <head>
+         <title> PakVerse 👑 </title>
+     </head>
+     <body>
+          <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PakVerse - Minecraft Server</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* ===== COLORS: yahan se poori website ke colors badal sakte ho ===== */
+:root{--green:#4cd137;--dark:#15181c;--panel:#222831;--gold:#f5c542;--text:#e8e8e8;--muted:#9aa4b0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:Verdana,sans-serif;line-height:1.6}
+h1,h2,h3,.pixel{font-family:'Press Start 2P',monospace;line-height:1.5}
+section{padding:70px 20px;max-width:1100px;margin:auto}
+h2{color:var(--gold);font-size:1.2rem;text-align:center;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:var(--panel);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:20px;transition:.2s}
+.card:hover{transform:translateY(-6px);border-color:var(--green)}
+.btn{display:inline-block;background:var(--green);color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:10px 16px;font-family:'Press Start 2P',monospace;font-size:.65rem;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--gold);transform:translate(-2px,-2px)}
+.btn:focus-visible{outline:3px solid #fff}
+
+/* ===== NAVBAR ===== */
+nav{position:sticky;top:0;z-index:10;background:#0d0f12;border-bottom:4px solid var(--green);display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+.logo{text-transform:uppercase;color:var(--green);font-size:.9rem;text-decoration:none}
+nav ul{list-style:none;display:flex;gap:18px}
+nav ul a{color:var(--text);text-decoration:none;font-size:.85rem}
+nav ul a:hover{color:var(--gold)}
+#burger{display:none;background:none;border:3px solid var(--green);color:var(--green);font-size:1.4rem;padding:2px 10px;cursor:pointer}
+@media(max-width:760px){
+ #burger{display:block}
+ nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:#0d0f12;flex-direction:column;padding:15px 20px;border-bottom:4px solid var(--green)}
+ nav ul.open{display:flex}
+}
+
+/* ===== HERO ===== */
+.hero{text-align:center;padding:110px 20px 80px;max-width:none;background:linear-gradient(#0d2a12,var(--dark))}
+.hero h1{text-transform:uppercase;font-size:clamp(1.4rem,5vw,2.6rem);color:var(--green);text-shadow:4px 4px 0 #000;margin-bottom:20px}
+.hero p{color:var(--muted);margin-bottom:30px}
+.ipbox{display:inline-flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;background:#000;border:3px solid var(--gold);padding:14px 18px}
+.ipbox span{color:var(--gold);font-family:'Press Start 2P',monospace;font-size:.85rem}
+.status{margin-top:25px;font-size:.95rem}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e84118;margin-right:6px}
+.dot.on{background:var(--green)}
+
+/* ===== MODES ===== */
+.mode .ico{font-size:2.2rem;margin-bottom:10px}
+.mode h3{font-size:.8rem;color:var(--green);margin-bottom:10px}
+.mode p{color:var(--muted);font-size:.9rem}
+
+/* ===== STORE ===== */
+.note{text-align:center;color:var(--green);margin-bottom:25px;font-size:.9rem}
+.store h3{font-size:.8rem;margin:30px 0 15px;color:var(--text)}
+.item h4{font-family:'Press Start 2P',monospace;font-size:.75rem;color:var(--gold);margin-bottom:8px}
+.price{font-size:1.2rem;color:var(--green);margin:8px 0}
+.item ul{list-style:none;color:var(--muted);font-size:.85rem;margin-bottom:12px}
+.item li:before{content:"+ ";color:var(--green)}
+#cart{margin-top:40px;background:#000;border:3px solid var(--gold);padding:20px}
+#cart h3{margin:0 0 12px;color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #444;gap:10px}
+.row button{background:#e84118;color:#fff;border:2px solid #000;cursor:pointer;padding:2px 8px}
+#total{margin-top:15px;font-weight:bold;color:var(--gold);font-size:1.1rem}
+
+/* ===== RULES / STAFF / JOIN ===== */
+.rules{list-style:none;counter-reset:r;max-width:700px;margin:auto}
+.rules li{counter-increment:r;background:var(--panel);border-left:6px solid var(--green);padding:12px 16px;margin-bottom:10px}
+.rules li:before{content:counter(r) ". ";color:var(--gold);font-weight:bold}
+.staff{text-align:center}
+.staff .face{width:64px;height:64px;margin:0 auto 12px;background:var(--green);border:3px solid #000;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.staff small{color:var(--gold)}
+.steps{max-width:700px;margin:auto;padding-left:25px}
+.steps li{margin-bottom:12px}
+.steps b{color:var(--gold)}
+.center{text-align:center}
+.center p{color:var(--muted);margin-bottom:20px}
+.contact{background:var(--panel);display:inline-block;padding:15px 25px;border:3px solid #000}
+footer{background:#0d0f12;border-top:4px solid var(--green);text-align:center;padding:30px 20px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--green);margin:0 8px;text-decoration:none}
+
+/* Scroll animation: section screen par aate hi upar slide hota hai */
+.reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <a class="logo pixel" href="#home" data-f="serverName">PakVerse</a>
+  <button id="burger" aria-label="Menu">&#9776;</button>
+  <ul id="menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#store">Store</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#ranks">Ranks</a></li>
+    <li><a href="#discord">Discord</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO: IP + Copy button ===== -->
+<section class="hero" id="home">
+  <h1 data-f="serverName">PakVerse</h1>
+  <p data-f="tagline">Survive. Build. Play with friends!</p>
+  <div class="ipbox">
+    <span id="ip" data-f="ip">play.pakverse.fun</span>
+    <button class="btn" id="copyBtn">Copy IP</button>
+  </div>
+  <!-- LIVE STATUS: abhi dummy numbers hain. Neeche script mein asli API ka tareeqa likha hai -->
+  <div class="status"><span class="dot on" id="dot"></span><span id="statusText">Online - 0/100 players</span></div>
+</section>
+
+<!-- ===== GAME MODES ===== -->
+<section class="reveal">
+  <h2>Game Modes</h2>
+  <div class="grid">
+    <div class="card mode"><div class="ico">&#127794;</div><h3>Survival</h3><p>Classic survival with friends. Claim land, build bases and trade.</p></div>
+    <div class="card mode"><div class="ico">&#9729;&#65039;</div><h3>Skyblock</h3><p>Start on one tiny island and grow it into a giant empire.</p></div>
+    <div class="card mode"><div class="ico">&#128716;</div><h3>Bedwars</h3><p>Protect your bed, destroy the enemy beds and win the match.</p></div>
+    <div class="card mode"><div class="ico">&#9876;&#65039;</div><h3>PvP</h3><p>Fight in arenas, climb the leaderboard and earn rewards.</p></div>
+  </div>
+  <!-- CHANGE THIS: apne server ke modes ke hisaab se text badlo -->
+</section>
+
+<!-- ===== STORE ===== -->
+<section class="store reveal" id="store">
+  <h2>Server Store</h2>
+  <p class="note">Purchases are cosmetic only, no pay-to-win.</p>
+
+  <h3 id="ranks">Ranks</h3>
+  <div class="grid">
+    <!-- CHANGE THIS: price aur features badlo. data-name aur data-price cart ke liye hain -->
+    <div class="card item"><h4>VIP</h4><div class="price">$5</div>
+      <ul><li>[VIP] chat tag</li><li>Colored name</li><li>2 homes</li></ul>
+      <button class="btn add" data-name="VIP Rank" data-price="5">Buy</button></div>
+    <div class="card item"><h4>MVP</h4><div class="price">$10</div>
+      <ul><li>[MVP] chat tag</li><li>Particle trail</li><li>5 homes</li></ul>
+      <button class="btn add" data-name="MVP Rank" data-price="10">Buy</button></div>
+    <div class="card item"><h4>LEGEND</h4><div class="price">$20</div>
+      <ul><li>[LEGEND] chat tag</li><li>Custom join message</li><li>10 homes</li></ul>
+      <button class="btn add" data-name="Legend Rank" data-price="20">Buy</button></div>
+  </div>
+
+  <h3>Cosmetics and Crate Keys</h3>
+  <div class="grid">
+    <div class="card item"><h4>Wings Cosmetic</h4><div class="price">$3</div>
+      <ul><li>Show-off wings</li><li>Only looks, no power</li></ul>
+      <button class="btn add" data-name="Wings Cosmetic" data-price="3">Buy</button></div>
+    <div class="card item"><h4>Crate Key x3</h4><div class="price">$4</div>
+      <ul><li>3 mystery crate keys</li><li>Cosmetic rewards only</li></ul>
+      <button class="btn add" data-name="Crate Key x3" data-price="4">Buy</button></div>
+    <div class="card item"><h4>Pet Pack</h4><div class="price">$6</div>
+      <ul><li>Cute pets follow you</li><li>Only looks, no power</li></ul>
+      <button class="btn add" data-name="Pet Pack" data-price="6">Buy</button></div>
+  </div>
+
+  <!-- SHOPPING CART -->
+  <div id="cart">
+    <h3>Your Cart</h3>
+    <div id="cartItems"><p style="color:#9aa4b0">Cart is empty. Click Buy on an item.</p></div>
+    <div id="total">Total: $0</div>
+    <br><button class="btn" id="checkout">Checkout</button>
+  </div>
+  <!-- NOTE: Checkout abhi dummy hai. Asli payment ke liye Tebex (tebex.io) use hota hai:
+       Tebex par account banao, apna server connect karo, phir Tebex ka store link yahan lagao.
+       Asli paisay ka kaam parents ki madad se karna. -->
+</section>
+
+<!-- ===== RULES ===== -->
+<section class="reveal" id="rules">
+  <h2>Server Rules</h2>
+  <ol class="rules">
+    <!-- CHANGE THIS: apne rules likho -->
+    <li>No hacking or cheating mods.</li>
+    <li>No griefing other players' builds.</li>
+    <li>Respect everyone, no bullying or bad words.</li>
+    <li>No spamming in chat or advertising other servers.</li>
+    <li>No stealing or scamming players.</li>
+    <li>Do not abuse bugs. Report them to staff.</li>
+    <li>Listen to staff members.</li>
+    <li>Have fun and help new players!</li>
+  </ol>
+</section>
+
+<!-- ===== STAFF ===== -->
+<section class="reveal">
+  <h2>Our Team</h2>
+  <div class="grid">
+    <div class="card staff"><div class="face">&#128081;</div><h3 class="pixel" style="font-size:.75rem"><span data-f="owner">FarhanXD</span></h3><small>Owner</small></div>
+    <div class="card staff"><div class="face">&#128737;&#65039;</div><h3 class="pixel" style="font-size:.75rem"><span data-f="admin">spyeristoogoated</span></h3><small>Admin</small></div>
+    <div class="card staff"><div class="face">&#128295;</div><h3 class="pixel" style="font-size:.75rem"><span data-f="mod">ModName</span></h3><small>Moderator</small></div>
+  </div>
+</section>
+
+<!-- ===== HOW TO JOIN ===== -->
+<section class="reveal">
+  <h2>How To Join</h2>
+  <ol class="steps">
+    <li>Open <b>Minecraft Java Edition</b>.</li>
+    <li>Click <b>Multiplayer</b>.</li>
+    <li>Click <b>Add Server</b>.</li>
+    <li>Paste the server IP: <b data-f="ip">play.pakverse.fun</b></li>
+    <li>Click <b>Done</b>, then <b>Join Server</b>. Enjoy!</li>
+  </ol>
+</section>
+
+<!-- ===== DISCORD ===== -->
+<section class="center reveal" id="discord">
+  <h2>Join Our Discord</h2>
+  <p>Chat with the community, get help and hear about events.</p>
+  <a class="btn" data-href="discordLink" href="#" target="_blank" rel="noopener">Join Discord</a>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="center reveal" id="contact">
+  <h2>Contact</h2>
+  <p>Have a question or a problem? Reach out to us.</p>
+  <div class="contact">Email: <span data-f="email">email</span><br>Discord: <span data-f="discordName">name</span></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div>
+    <a data-href="youtube" href="#">YouTube</a><a data-href="instagram" href="#">Instagram</a><a data-href="tiktok" href="#">TikTok</a>
+  </div>
+  <p style="margin-top:12px">&copy; 2026 <span data-f="serverName">PakVerse</span>. Not affiliated with Mojang or Microsoft.</p>
+</footer>
+
+<script>
+/* =====================================================
+   SETTINGS: SIRF YAHAN SE SAB KUCH BADLO!
+   Sirf '' ke andar ka text badlo. Baaki code ko mat chhero.
+   ===================================================== */
+const CONFIG={
+  serverName:'PakVerse \u{1F451}',   // server ka naam (\u{1F451} = crown emoji)
+  tagline:'Survive. Build. Play with friends!', // CHANGE THIS: chhoti tagline
+  ip:'play.pakverse.fun',          // server ka IP
+  discordLink:'https://discord.gg/yourlink', // CHANGE THIS: Discord invite link
+  discordName:'YourName#0000',      // CHANGE THIS: apna Discord username
+  email:'yourname@example.com',     // CHANGE THIS: contact email
+  owner:'FarhanXD',                 // owner ka game naam
+  admin:'spyeristoogoated',        // admin ka game naam
+  mod:'ModName',                    // CHANGE THIS: mod ka game naam
+  youtube:'#', instagram:'#', tiktok:'#' // CHANGE THIS: social links (nahi hain to # rehne do)
+};
+/* ===== SETTINGS KHATAM. NEECHE KUCH MAT BADLO ===== */
+
+/* Settings ko website mein bharna */
+document.title=CONFIG.serverName+' - Minecraft Server';
+document.querySelectorAll('[data-f]').forEach(el=>el.textContent=CONFIG[el.dataset.f]);
+document.querySelectorAll('[data-href]').forEach(el=>el.href=CONFIG[el.dataset.href]);
+
+/* ===== Mobile menu ===== */
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+/* ===== Copy IP button ===== */
+const copyBtn=document.getElementById('copyBtn');
+copyBtn.onclick=()=>{
+  const ip=document.getElementById('ip').textContent;
+  const done=()=>{copyBtn.textContent='Copied!';setTimeout(()=>copyBtn.textContent='Copy IP',1800)};
+  if(navigator.clipboard){navigator.clipboard.writeText(ip).then(done)}
+  else{const t=document.createElement('textarea');t.value=ip;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()}
+};
+
+/* ===== LIVE PLAYERS (abhi dummy) =====
+   Asli status lagane ke liye neeche wali lines se // hata do aur apna IP daalo:
+
+   fetch('https://api.mcsrvstat.us/3/play.pakverse.fun')
+     .then(r=>r.json())
+     .then(d=>{
+        const on=d.online;
+        document.getElementById('dot').className='dot'+(on?' on':'');
+        document.getElementById('statusText').textContent=
+          on? 'Online - '+d.players.online+'/'+d.players.max+' players' : 'Offline';
+     });
+*/
+document.getElementById('statusText').textContent='Online - 24/100 players'; // dummy number
+
+/* ===== SHOPPING CART ===== */
+let cart=[];
+const itemsBox=document.getElementById('cartItems'),totalBox=document.getElementById('total');
+function draw(){
+  if(!cart.length){itemsBox.innerHTML='<p style="color:#9aa4b0">Cart is empty. Click Buy on an item.</p>';totalBox.textContent='Total: $0';return}
+  itemsBox.innerHTML='';
+  let total=0;
+  cart.forEach((it,i)=>{
+    total+=it.price;
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML='<span>'+it.name+' - $'+it.price+'</span>';
+    const b=document.createElement('button');b.textContent='Remove';
+    b.onclick=()=>{cart.splice(i,1);draw()};
+    row.appendChild(b);itemsBox.appendChild(row);
+  });
+  totalBox.textContent='Total: $'+total;
+}
+document.querySelectorAll('.add').forEach(btn=>btn.onclick=()=>{
+  cart.push({name:btn.dataset.name,price:Number(btn.dataset.price)});
+  draw();
+  document.getElementById('cart').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+document.getElementById('checkout').onclick=()=>{
+  alert(cart.length?'This is a demo store. Real payment ke liye Tebex jodna hoga.':'Cart is empty!');
+};
+
+/* ===== Scroll animation ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
